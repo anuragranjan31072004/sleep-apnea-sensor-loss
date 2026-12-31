@@ -31,5 +31,8 @@ This starts from the stored network estimates, needs no recordings, and takes ab
 ## What was and was not tested
 All steps in `run_analyses.sh` were run from a fresh copy of this repository and gave the values of the paper. Training from the recordings was done step by step and was not repeated from start to finish as one job. `algos.py`, `cvr.py`, `cvpred.py`, `faults.py` and `mnar.py` need the recordings. `sir_cal.py`, `subgroups2.py` and `review.py` also need age and sex from the Challenge 2018 page or the recordings; their main results are in `expected/`.
 
+## Licence
+The code and the trained networks are released under the MIT License (see `LICENSE`). The MIT License does not cover the files in `proj/results/`, `frozen_run/proj/results/` and `expected/`: they are derived from public databases and remain subject to the licences of those databases (see `DATA_SOURCES.md`).
+
 ## Use of generative AI
 The authors used Claude (Anthropic) for literature search, analysis code, figure and table creation, and drafting and editing of the manuscript. The authors take full responsibility for the final content.
