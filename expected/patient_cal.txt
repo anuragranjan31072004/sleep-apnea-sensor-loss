@@ -1,0 +1,13 @@
+calibration patients per fold [116, 117]
+R | published                                           cov 91.5 [90.2, 92.7] width 14.8 neg-report 0.80 over 7.22 repeat 20.1
+     all patterns of a patient covered at once 75.5 | by pattern {'R': np.float64(91.5)}
+R | largest score per patient                           cov 97.4 [96.7, 98.1] width 22.5 neg-report 0.27 over 7.22 repeat 27.9
+     all patterns of a patient covered at once 91.8 | by pattern {'R': np.float64(97.4)}
+R | one pattern per patient                             cov 91.6 [90.4, 92.9] width 15.1 neg-report 0.81 over 7.30 repeat 20.4
+     single repetitions: 2.5-97.5 %: 89.6-93.4 SD 1.01
+five | published                                        cov 94.1 [93.1, 95.1] width 18.1 neg-report 0.37 over 7.58 repeat 25.4
+     all patterns of a patient covered at once 79.2 | by pattern {'INT': np.float64(95.7), 'MAR': np.float64(93.2), 'MCAR': np.float64(94.3), 'MNAR-ev': np.float64(92.1), 'R': np.float64(95.5)}
+five | largest score per patient                        cov 97.7 [97.1, 98.3] width 25.9 neg-report 0.13 over 7.58 repeat 32.5
+     all patterns of a patient covered at once 90.5 | by pattern {'INT': np.float64(98.7), 'MAR': np.float64(97.3), 'MCAR': np.float64(97.7), 'MNAR-ev': np.float64(96.9), 'R': np.float64(98.2)}
+five | one pattern per patient                          cov 91.6 [90.4, 92.7] width 15.6 neg-report 0.76 over 7.67 repeat 21.0
+     single repetitions: 2.5-97.5 %: 89.4-93.3 SD 1.07

@@ -1,0 +1,12 @@
+import sys;sys.path.insert(0,"proj/src");sys.argv=["x","1-2"];from robust import *
+s,C=setup(99);R=pd.read_parquet("proj/results/v5/ath_real.parquet");R["A0"]=R.e/R.s;R["AF"]=np.nan;R["fold"]=9;b=R[R.scen=="as recorded"].set_index("id");print("patients",len(b),"with >10% of scored night failed:",{c:(b[c]>.1).sum() for c in b.columns if c.startswith("f_")},"any",((b.f_flow>.1)|(b.f_belt1>.1)).sum());print("SpO2 invalid >10%",(b.spo2_inv>.1).sum())
+L=pd.read_csv("proj/results/v5/ath_fail_len.csv");print(L.groupby("ch").sec.describe().round(0).to_string());print("share of failed time in stretches of 10 min or more",{c:round(g.sec[g.sec>=600].sum()/g.sec.sum(),2) for c,g in L.groupby("ch")})
+T=pd.read_csv("proj/results/v5/ath_fail_events.csv")
+for k,g in T.groupby("sensor"):
+    q=g[(g.n_f>=20)&(g.n_o>=20)];r=q.e_f/q.n_f*120;o=q.e_o/q.n_o*120;d=(r-o).values;ix=np.random.default_rng(7).integers(0,len(d),(2000,len(d)));print(k,"patients",len(q),"events/h of sleep: failed",r.mean().round(1),"working",o.mean().round(1),"diff",d.mean().round(1),np.percentile(d[ix].mean(1),[2.5,97.5]).round(1),"| failed share of wake",(g.wake_f.sum()/(g.wake_f+g.wake_o).sum()).round(3),"of sleep",(g.n_f.sum()/(g.n_f+g.n_o).sum()).round(3))
+from scipy import stats;print("failure share vs AHI:",{c:tuple(np.round(stats.spearmanr(b[c],b.ahi),3)) for c in("f_flow","f_belt1")})
+for nm,ids in(("all",b.index),("cannula failed >10%",b.index[b.f_flow>.1]),("belt failed >10%",b.index[b.f_belt1>.1]),("cannula or belt >10%",b.index[(b.f_flow>.1)|(b.f_belt1>.1)]),("neither",b.index[(b.f_flow<=.1)&(b.f_belt1<=.1)])):
+    print(nm,len(ids))
+    for z in("as recorded","logged","quality check","logged+check"):
+        E=R[(R.scen==z)&R.id.isin(ids)];a=E.ahi.values;l,h,m=s.two(E);L_,H_,M_=rint(s,C,E,.1);c=lambda m,h:np.where(m>=15,1,np.where(h<15,0,2));p=a>=15;k1,k2=c(m,h),c(M_,H_);print("   %-14s MAE %.2f bias %.2f | lost SpO2 %.2f flow %.2f effort %.2f | two-part cov %.3f w %.1f missed %.3f rep %.3f | stricter cov %.3f w %.1f missed %.3f rep %.3f"%(z,abs(E.A0-a).mean(),(E.A0-a).mean(),E.l0.mean(),E.l1.mean(),E.l2.mean(),((l<=a)&(a<=h)).mean(),(h-l).mean(),(k1[p]==0).mean(),(k1==2).mean(),((L_<=a)&(a<=H_)).mean(),(H_-L_).mean(),(k2[p]==0).mean(),(k2==2).mean()))
+    E=R[(R.scen=="logged")&R.id.isin(ids)];h4=np.minimum(1-E.l0,1-E.l1)*E.trt>=4;c=np.where(h4,(E.A0>=15).astype(int),2);p=(E.ahi>=15).values;print("   four-hour on logged: missed %.3f repeat %.3f; always: missed %.3f"%((c[p]==0).mean(),(c==2).mean(),(E.A0[p]<15).mean()))

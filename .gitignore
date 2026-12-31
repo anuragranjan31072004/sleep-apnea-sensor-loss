@@ -1,0 +1,7 @@
+__pycache__/
+logs/
+tmp/
+*.pyc
+proj/data/
+proj/feat/
+proj/sec/

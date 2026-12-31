@@ -1,0 +1,13 @@
+patients 215 215
+two-part, 0   W:S+A+E+C    TEN cov 45.6 [39.1, 52.1] width 17.9 neg-report 3.9 repeat 8.8 | PAIR cov 46.8 [40.8, 52.8] width 19.7 neg-report 4.3 repeat 8.9 | pair-ten cov 1.2 [-1.0, 3.6] folds [47, 51, 54, 36, 46]
+two-part, 0   W:A+E+C      TEN cov 72.1 [66.0, 78.1] width 33.2 neg-report 0.5 repeat 12.6 | PAIR cov 69.4 [64.6, 74.1] width 33.6 neg-report 0.7 repeat 10.7 | pair-ten cov -2.7 [-5.6, 0.2] folds [74, 75, 87, 54, 57]
+two-part, 0   R            TEN cov 49.3 [43.7, 54.7] width 21.1 neg-report 4.6 repeat 9.3 | PAIR cov 51.6 [46.5, 56.9] width 23.5 neg-report 4.2 repeat 9.5 | pair-ten cov 2.4 [1.3, 3.5] folds [54, 55, 61, 39, 49]
+stricter, 0   W:S+A+E+C    TEN cov 58.6 [52.1, 65.1] width 21.8 neg-report 1.5 repeat 11.6 | PAIR cov 59.3 [53.2, 65.3] width 23.8 neg-report 1.7 repeat 11.7 | pair-ten cov 0.7 [-1.7, 3.2] folds [53, 67, 62, 60, 54]
+stricter, 0   W:A+E+C      TEN cov 96.7 [94.4, 99.1] width 56.1 neg-report 0.0 repeat 12.1 | PAIR cov 91.1 [88.2, 93.6] width 49.8 neg-report 0.0 repeat 11.3 | pair-ten cov -5.7 [-7.3, -4.2] folds [96, 94, 97, 93, 75]
+stricter, 0   R            TEN cov 66.0 [60.8, 70.9] width 28.1 neg-report 1.7 repeat 12.6 | PAIR cov 67.3 [62.4, 71.9] width 30.6 neg-report 1.8 repeat 12.3 | pair-ten cov 1.3 [0.6, 2.0] folds [66, 71, 70, 69, 61]
+stricter, 10  W:S+A+E+C    TEN cov 86.9 [83.1, 90.5] width 36.0 neg-report 0.0 repeat 12.3 | PAIR cov 91.3 [88.2, 94.1] width 42.9 neg-report 0.0 repeat 11.8 | pair-ten cov 4.4 [3.2, 5.7] folds [93, 91, 92, 92, 88]
+stricter, 10  W:A+E+C      TEN cov 97.2 [95.2, 98.9] width 65.9 neg-report 0.0 repeat 8.3 | PAIR cov 96.7 [94.8, 98.2] width 63.3 neg-report 0.0 repeat 8.0 | pair-ten cov -0.5 [-1.2, 0.2] folds [97, 96, 98, 98, 93]
+stricter, 10  R            TEN cov 87.9 [84.9, 90.8] width 40.9 neg-report 0.1 repeat 12.5 | PAIR cov 91.4 [88.8, 93.8] width 47.6 neg-report 0.0 repeat 12.2 | pair-ten cov 3.4 [2.6, 4.2] folds [93, 91, 92, 92, 88]
+W:S+A+E+C MAE ten 10.55 pairs 10.70 [11.16, 10.0, 10.4, 10.57, 11.37] SD between pairs 1.91
+W:A+E+C MAE ten 12.09 pairs 12.28 [12.72, 10.78, 12.04, 12.55, 13.34] SD between pairs 2.62
+R MAE ten 11.73 pairs 11.87 [12.19, 11.26, 11.42, 11.89, 12.57] SD between pairs 1.94
